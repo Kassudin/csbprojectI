@@ -61,6 +61,7 @@ def login():
     # The password should be checked using the check_password_hash function.
     if user and user[0]["password"] == password: # Fix: if user and check_password_hash(user[0]["password"], password):
         session["user_id"] = user[0]["id"]
+        session["username"] = user[0]["username"]
         return redirect("/")
     flash("Check username or password")
     return redirect("/login")

@@ -12,6 +12,7 @@
       <b>{{ message }}</b>
     </p>
     {% endfor %} {% if session.user_id %}
+    <p>Logged in as: <strong>{{ session["username"] }}</strong></p>
     <p>
       <a href="/add">Add item</a>
       <a href="/logout">Logout</a>
