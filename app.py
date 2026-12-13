@@ -3,18 +3,19 @@ from flask import Flask, abort ,redirect, render_template, request, session, fla
 from werkzeug.security import generate_password_hash, check_password_hash
 import secrets
 import db
+import logging
 
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
 
-# CSRF protection (5)
-#def check_csrf():
-    #if "csrf_token" not in request.form or request.form["csrf_token"] != session["csrf_token"]:
-        #abort(403)
+# Security Logging and Monitoring Failures (5)
+#logging.basicConfig(level=logging.WARNING, format="%(asctime)s - %(levelname)s - %(message)s")
+
 
 def require_login():
     if "user_id" not in session:
+        #logging.warning("Unauthorized access attempt to a route.")
         abort(403)
 
 @app.route("/")
@@ -60,7 +61,6 @@ def login():
     # The password should be checked using the check_password_hash function.
     if user and user[0]["password"] == password: # Fix: if user and check_password_hash(user[0]["password"], password):
         session["user_id"] = user[0]["id"]
-        # session["csrf_token"] = secrets.token_hex(16) 
         return redirect("/")
     flash("Check username or password")
     return redirect("/login")
@@ -75,7 +75,6 @@ def add_item():
     require_login()
     if request.method == "GET":
         return render_template("add.html")
-    # check_csrf() 
     item = request.form["item"]
     description = request.form["description"]
     if not item or len(item) > 100 or len (description) > 500:
@@ -101,7 +100,6 @@ def add_item():
 @app.route("/delete/<int:item_id>", methods=["POST"])
 def delete_item(item_id):
     require_login()
-    # check_csrf() # CSRF protection (5)
     db.execute(
         "DELETE FROM items WHERE id = ?",
         [item_id]
