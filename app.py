@@ -64,6 +64,7 @@ def login():
         session["username"] = user[0]["username"]
         return redirect("/")
     flash("Check username or password")
+    #logging.warning("Failed login attempt")
     return redirect("/login")
 
 @app.route("/logout")
