@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Add item</title>
+  </head>
+  <body>
+    <h1>Add item</h1>
+
+    {% for message in get_flashed_messages() %}
+    <p><b>{{ message }}</b></p>
+    {% endfor %}
+
+    <form action="/add" method="post">
+      {#<input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />#}
+      <p>
+        Item:<br />
+        <input type="text" name="item" />
+      </p>
+
+      <p>
+        Description:<br />
+        <textarea name="description" rows="5" cols="40"></textarea>
+      </p>
+
+      <input type="submit" value="Add item" />
+    </form>
+
+    <p>
+      <a href="/">Back</a>
+    </p>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Register</title>
+</head>
+<body>
+
+<h1>Register</h1>
+{% for message in get_flashed_messages() %}
+<p>
+  <b>{{ message }}</b>
+</p>
+{% endfor %}
+<form action="/register" method="post">
+    <p>
+        Username:
+        <input type="text" name="username">
+    </p>
+
+    <p>
+        Password:
+        <input type="password" name="password1">
+    </p>
+
+    <input type="submit" value="Register">
+</form>
+
+<p>
+    <a href="/">Back</a>
+</p>
+
+</body>
+</html>

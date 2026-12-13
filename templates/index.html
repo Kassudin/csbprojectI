@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Item App</title>
+  </head>
+  <body>
+    <h1>Item App</h1>
+
+    {% for message in get_flashed_messages() %}
+    <p>
+      <b>{{ message }}</b>
+    </p>
+    {% endfor %} {% if session.user_id %}
+    <p>
+      <a href="/add">Add item</a>
+      <a href="/logout">Logout</a>
+    </p>
+    <h2>Your items</h2>
+    {% if items %} {% for item in items %}
+    <h3>{{ item.item }}</h3>
+    <p>{{ item.description }}</p>
+
+    <form action="/delete/{{ item.id }}" method="post">
+      <input type="submit" value="Delete" />
+      {#<input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />#}
+    </form>
+    <hr />
+    {% endfor %} {% else %}
+    <p>No items yet.</p>
+    {% endif %} {% else %}
+    <p>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </p>
+    {% endif %}
+  </body>
+</html>
